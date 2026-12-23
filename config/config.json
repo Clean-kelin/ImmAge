@@ -1,0 +1,80 @@
+{
+  "input_dir": "data/raw/pansci",
+  "core_organs": [
+    "BAT",
+    "Duodenum",
+    "Heart",
+    "Jejunum",
+    "Kidney",
+    "Liver",
+    "Lung",
+    "Muscle",
+    "Stomach",
+    "gWAT"
+  ],
+  "ages_months": [
+    3,
+    6,
+    12,
+    16,
+    23
+  ],
+  "qc": {
+    "genotype": "WT",
+    "doublet_max": 0.25,
+    "log1p_iqr_multiplier": 1.5
+  },
+  "cv": {
+    "outer_folds": 4,
+    "repeats": 5,
+    "inner_folds": 3,
+    "base_seed": 2026
+  },
+  "features": {
+    "strategy": "union_hvg_age_prior",
+    "hvg_budget": 500,
+    "age_budget": 500,
+    "prior_source": "resources/aging_map/aging_map_mouse_original.csv",
+    "prior_manifest": "resources/aging_map/download_manifest.json",
+    "prior_matches": "resources/aging_map/project_annotation_matches.tsv",
+    "prior_audit": "resources/aging_map/project_annotation_audit.json",
+    "min_cells": 20,
+    "min_mouse_fraction": 0.5,
+    "min_detected_fraction": 0.5,
+    "pseudocount": 0.5,
+    "composition_transform": "proportion_clr_v2",
+    "composition_zero_delta": 0.0001
+  },
+  "en": {
+    "alphas": [
+      0.001,
+      0.005,
+      0.01,
+      0.05,
+      0.1,
+      0.5,
+      1.0,
+      5.0
+    ],
+    "l1_ratios": [
+      0.2,
+      0.5,
+      0.8
+    ],
+    "solver": "dual_newton",
+    "max_iter": 500,
+    "tol": 1e-10,
+    "gradient_tol": 1e-09,
+    "require_dual_gap": true,
+    "require_all_candidates_converged": true,
+    "save_inner_models": false
+  },
+  "ensemble": {
+    "members": 50,
+    "seed": 1102
+  },
+  "statistics": {
+    "bootstrap_draws": 10000,
+    "seed": 1102
+  }
+}
