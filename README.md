@@ -139,9 +139,6 @@ Numbered scripts are in [pipeline/](pipeline/). Parameters are in [config/config
 | Flat attention multiple-instance learning | `flat_mil` | — |
 | Hierarchical attention multiple-instance learning | `hierarchical_mil` | — |
 
-## Use of a language model
-
-Analysis code, figures and manuscript drafts were prepared with Claude (Anthropic) under the authors' direction. All reported numbers come from running the analysis code.
 
 ## License
 
